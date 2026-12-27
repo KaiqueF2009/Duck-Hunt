@@ -35,3 +35,6 @@ function addDucks() {
          duck.image.style.top = String(duck.y) + "px"
     }
 }
+function randomPosition(limit){
+    return Math.floor(Math)
+}
