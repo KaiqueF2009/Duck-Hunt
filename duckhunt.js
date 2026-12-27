@@ -4,6 +4,9 @@ let duckImageNames = ['img/duck-left.gif', 'img/duck-right.gif']
 let duckWidth = 96;
 let duckHeight = 93;
 
+let duckVelocityX = 5;
+let duckVelocityY = 5;
+
 
 let gameWidth = window.screen.width
 let gameHeight = window.screen.height*3/4;
@@ -11,6 +14,7 @@ let gameHeight = window.screen.height*3/4;
 
 window.onload = function(){
     addDucks()
+    setInterval(moveDucks, 1000/60);
 }
 
 function addDucks() {
@@ -28,13 +32,33 @@ function addDucks() {
 
         let duck = {
             image: duckImage,
-            x: 100,
-            y: 50,
+            x: randomPosition(gameWidth - duckWidth),
+            y: randomPosition(gameHeight- duckHeight),
+            velocityX:duckVelocityX,
+            velocityY:duckVelocityY
         }
         duck.image.style.left = String(duck.x) + "px"
          duck.image.style.top = String(duck.y) + "px"
+
+         if (duck.image.src.includes(duckImageNames[0])){
+            duck.VelocityX = -duckVelocityX
+         }
+         ducks.push(duck);
     }
 }
+
+function moveDucks(){
+    for (let i = 0; i< ducks.length; i++){
+        let duck = ducks[i]
+        duck.x += duck.velocityX;
+        if (duck.x < 0 || duck.x + duck.width > gameWidth )
+        duck.y += duck.velocityY;
+
+        duck.image.style.left = String(duck.x) + "px" ;
+        duck.image.style.top = String(duck.y) + "px";
+    }
+}
+
 function randomPosition(limit){
-    return Math.floor(Math)
+    return Math.floor(Math.random()*limit)
 }
